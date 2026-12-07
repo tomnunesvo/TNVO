@@ -1,22 +1,26 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+@use "sass:math";
+
 $container-padding: 1.5rem;
 $container-padding-md: 2rem;
 $container-padding-lg: 2rem;
 
 $max-container-width-px: 1024;
-$max-container-width-em: px2em($max-container-width-px);
+$max-container-width-em: _functions.px2em($max-container-width-px);
 $font-px-at-max-container-width: 19.52;
-$max-container-width-rem: 1rem * $max-container-width-px / $font-px-at-max-container-width;
+$max-container-width-rem: math.div(1rem * $max-container-width-px, $font-px-at-max-container-width);
 
 .container {
   max-width: $max-container-width-rem;
   margin: -1px auto;
   padding: 1px $container-padding;
 
-  @media (min-width: $md) {
+  @media (min-width: _variables.$md) {
     padding: 1px $container-padding-md;
   }
 
-  @media (min-width: $lg) {
+  @media (min-width: _variables.$lg) {
     padding: 1px $container-padding-lg;
   }
 }

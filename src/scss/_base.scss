@@ -1,3 +1,5 @@
+@use "_variables" as _variables;
+
 *,
 *::before,
 *::after {
@@ -13,10 +15,10 @@ img {
 }
 
 a {
-  color: $dk-slate-blue;
+  color: _variables.$dk-slate-blue;
 
   &:visited {
-    color: $mocha;
+    color: _variables.$mocha;
   }
 }
 

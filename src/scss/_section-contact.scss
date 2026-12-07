@@ -1,3 +1,8 @@
+@use "sass:color";
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+@use "container";
+
 $contact-form-field-label-width: 8em;
 
 .section-contact {
@@ -6,20 +11,20 @@ $contact-form-field-label-width: 8em;
   background-size: cover;
   background-position: 40% bottom;
 
-  color: $white;
+  color: _variables.$white;
 
   a {
     color: inherit;
 
     &:visited {
-      color: mix($neutral, $white);
+      color: color.mix(_variables.$neutral, _variables.$white);
     }
   }
 
   &__header, 
   h3,
   .form-field__label {
-    color: mix($white, $slate-blue, 50%);
+    color: color.mix(_variables.$white, _variables.$slate-blue, 50%);
   }
   
   .form-field__label {
@@ -31,12 +36,12 @@ $contact-form-field-label-width: 8em;
     margin-bottom: .5em;
     img {
       display: block;
-      width: px2rem(100);
+      width: _functions.px2rem(100);
       margin: 0 auto;
       border-radius: 50%;
       overflow: hidden;
-      box-shadow: 0 0 0 px2rem(1) $white, 
-                  0 0 0 px2rem(4) $jb-goldenrod;
+      box-shadow: 0 0 0 _functions.px2rem(1) _variables.$white, 
+                  0 0 0 _functions.px2rem(4) _variables.$jb-goldenrod;
     }
   }
   .signature-span {
@@ -45,14 +50,14 @@ $contact-form-field-label-width: 8em;
   }
 
   .signature {
-    width: px2rem(75);
+    width: _functions.px2rem(75);
     vertical-align: text-top;
   }
 
   &__welcome,
   &__methods {
     margin: 0 auto;
-    max-width: px2rem(600);
+    max-width: _functions.px2rem(600);
   }
 
   &__welcome {
@@ -74,9 +79,9 @@ $contact-form-field-label-width: 8em;
     font-weight: 700;
     margin: 0;
     padding: .5rem 3rem;
-    border-radius: px2rem(3);
-    background-color: $gold;
-    color: $base-font-color;
+    border-radius: _functions.px2rem(3);
+    background-color: _variables.$gold;
+    color: _variables.$base-font-color;
     letter-spacing: 0.05em;
   }
 
@@ -87,7 +92,7 @@ $contact-form-field-label-width: 8em;
     h3 {
       transform: none;
       margin: 0 0 1rem;
-      font-family: $base-font-family;
+      font-family: _variables.$base-font-family;
     }
 
     p {
@@ -101,20 +106,20 @@ $contact-form-field-label-width: 8em;
     }
   }
 
-  @media (min-width: $md) {
+  @media (min-width: _variables.$md) {
     &__welcome {
       display: flex;
       align-items: center;
     }
 
     .profile-pic {
-      flex: 0 0 px2rem(100);
+      flex: 0 0 _functions.px2rem(100);
       margin-bottom: 0;
       margin-right: 1em;
     }
   }
 
-  @media (min-width: px2em(800)) {
+  @media (min-width: _functions.px2em(800)) {
     &__methods {
       display: flex;
       max-width: none;
@@ -122,12 +127,12 @@ $contact-form-field-label-width: 8em;
 
     &__form {
       flex: 1 0 auto;
-      padding: 0 ($container-padding-md / 2) 0 0;
+      padding: 0 (container.$container-padding-md * .5) 0 0;
     }
 
     &__other {
       flex: 0 1 auto;
-      padding: px2rem(27) ($container-padding-md / 2) 0;
+      padding: _functions.px2rem(27) (container.$container-padding-md * .5) 0;
 
       a {
         display: block;

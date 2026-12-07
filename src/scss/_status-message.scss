@@ -1,12 +1,15 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+
 .status-message {
   position: fixed;
   left: 0;
   right: 0;
   bottom: -.5rem;
-  background-color: $status-message-bgcolor;
-  color: $status-message-color;
+  background-color: _variables.$status-message-bgcolor;
+  color: _variables.$status-message-color;
   padding: 2rem 2rem 2.5rem;
-  z-index: $z-index-status;
+  z-index: _variables.$z-index-status;
   transition: transform .5s cubic-bezier(.215,.61,.355,1.25);
 
   .container {
@@ -40,7 +43,7 @@
     font-size: 1.5rem;
     font-weight: normal;
     line-height: 1;
-    width: px2rem(40);
+    width: _functions.px2rem(40);
     opacity: .5;
 
     &:hover, &:focus {

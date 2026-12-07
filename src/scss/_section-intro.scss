@@ -1,7 +1,10 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+
 .section-intro {
-  background-color: $brown-dark2; //$midnight-blue;
+  background-color: _variables.$brown-dark2; //$midnight-blue;
   color: white;
-  height: px2rem(400px);
+  height: _functions.px2rem(400px);
   max-height: 75vw;
   min-height: 35vw;
 
@@ -18,8 +21,8 @@
 
   &__title {
     color: inherit;
-    font-family: $base-font-family;
-    font-size: px2rem(12);
+    font-family: _variables.$base-font-family;
+    font-size: _functions.px2rem(12);
     margin: 2rem 0 0;
     line-height: 1.5;
     text-transform: uppercase;
@@ -34,7 +37,7 @@
 
   &__tagline {
     color: inherit;
-    font-family: $heading-font-family;
+    font-family: _variables.$heading-font-family;
     font-size: calc(1.25em + (0.75 * (100vw - 20em) / 28));
     line-height: 1.25;
     margin: 0;
@@ -44,20 +47,20 @@
     right: 0;
     bottom: 2rem;
     text-shadow: -1px -1px 0.2em rgba(#000, 1);
-    z-index: $z-index-hero;
+    z-index: _variables.$z-index-hero;
 
-    @media screen and (min-width: $sm) {
+    @media screen and (min-width: _variables.$sm) {
       bottom: 3rem;
     }
 
-    @media screen and (min-width: $lg) {
+    @media screen and (min-width: _variables.$lg) {
       bottom: 4rem;
     }
   }
 
   img {
     display: block;
-    margin: px2rem(30) 0;
+    margin: _functions.px2rem(30) 0;
     margin: 0 auto;
     width: 24vw;
     min-height: 22vw;
@@ -82,7 +85,7 @@
       background-image: url("../assets/images/coffee-bag-with-mic-small@3.jpg");
     }
 
-    @media (min-width: $sm) {
+    @media (min-width: _variables.$sm) {
       background-image: url("../assets/images/coffee-bag-with-mic.jpg");
       @media (min-resolution: 200dpi), (min-resolution: 1.25dppx), (-webkit-min-device-pixel-ratio: 1.25) {
         background-image: url("../assets/images/coffee-bag-with-mic@2.jpg");
@@ -93,7 +96,7 @@
       }
     }
 
-    @media (min-width: px2em(1200)) {
+    @media (min-width: _functions.px2em(1200)) {
       background-image: url("../assets/images/coffee-bag-with-mic@2.jpg");
 
       @media (min-resolution: 200dpi), (min-resolution: 1.25dppx), (-webkit-min-device-pixel-ratio: 1.25) {
@@ -101,7 +104,7 @@
       }
     }
 
-    @media (min-width: px2em(2000)) {
+    @media (min-width: _functions.px2em(2000)) {
       background-image: url("../assets/images/coffee-bag-with-mic@3.jpg");
     }
   }

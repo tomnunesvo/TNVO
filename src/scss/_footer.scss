@@ -1,11 +1,14 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+
 .tnvo-footer {
-  background-color: $base-font-color;
-  border-top: solid px2rem(3) $neutral;
-  color: $base-background;
+  background-color: _variables.$base-font-color;
+  border-top: solid _functions.px2rem(3) _variables.$neutral;
+  color: _variables.$base-background;
   padding: 1rem 0;
   position: relative;
   text-align: center;
-  font-size: px2rem(13);
+  font-size: _functions.px2rem(13);
 
   a, 
   a:visited {
@@ -71,7 +74,7 @@
 }
 
 
-@media (min-width: $xs) {
+@media (min-width: _variables.$xs) {
   .tnvo-footer {
     &__identity {
       display: flex;
@@ -95,7 +98,7 @@
     }
   }
 
-  @media (min-width: px2em(480)) {
+  @media (min-width: _functions.px2em(480)) {
     .tnvo-footer__contact {
       display: inline;
       > * + * {
@@ -109,13 +112,13 @@
   
   }
 
-  @media (min-width: $md) {
+  @media (min-width: _variables.$md) {
     .tnvo-footer {
-      font-size: px2rem(16);
+      font-size: _functions.px2rem(16);
     }
   }
 
-  @media (min-width: $lg) {
+  @media (min-width: _variables.$lg) {
     .tnvo-footer {
       .container {
         display: flex;

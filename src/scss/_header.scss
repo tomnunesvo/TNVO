@@ -1,7 +1,12 @@
-$header-bgcolor: mix(black, $charcoal);
+@use "sass:color";
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+@use "container";
+
+$header-bgcolor: color.mix(black, _variables.$charcoal);
 
 .tnvo-header {
-  color: $white;
+  color: _variables.$white;
   background-color: $header-bgcolor;
   position: relative;
 
@@ -13,7 +18,7 @@ $header-bgcolor: mix(black, $charcoal);
 
   &__top-hat {
     text-align: right;
-    font-size: px2rem(14);
+    font-size: _functions.px2rem(14);
     line-height: 2;
   }
 
@@ -33,7 +38,7 @@ $header-bgcolor: mix(black, $charcoal);
     left: 0;
     top: 100%;
     width: 100%;
-    z-index: $z-index-hero + 1;
+    z-index: _variables.$z-index-hero + 1;
 
     .container {
       margin: 0 auto;
@@ -42,11 +47,11 @@ $header-bgcolor: mix(black, $charcoal);
   }
 
   &__logo {
-    height: px2rem(50);
-    width: px2rem(50);
+    height: _functions.px2rem(50);
+    width: _functions.px2rem(50);
     position: absolute;
-    left: $container-padding;
-    top: px2rem(-16);
+    left: container.$container-padding;
+    top: _functions.px2rem(-16);
 
     img {
       position: absolute;
@@ -59,13 +64,13 @@ $header-bgcolor: mix(black, $charcoal);
   &__menu {
     display: flex;
     justify-content: flex-end;
-    font-size: px2rem(14);
+    font-size: _functions.px2rem(14);
     line-height: 2.5;
     text-align: center;
     text-transform: uppercase;
 
     &.menu-fixed {
-      top: px2rem(-14 * 2.5);
+      top: _functions.px2rem(-14 * 2.5);
     }
 
     > * + * {
@@ -75,7 +80,7 @@ $header-bgcolor: mix(black, $charcoal);
     a,
     a:visited {
       text-decoration: none;
-      color: $white;
+      color: _variables.$white;
     }
 
     a {
@@ -83,11 +88,11 @@ $header-bgcolor: mix(black, $charcoal);
       text-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.5);
 
       &:hover {
-        color: $gold;
+        color: _variables.$gold;
       }
     }
 
-    @media (max-width: px2em(312)) {
+    @media (max-width: _functions.px2em(312)) {
       > *:first-child {
         display: none;
       }
@@ -96,9 +101,9 @@ $header-bgcolor: mix(black, $charcoal);
 
   &-cap {
     // add to top of content when we don't want transparency
-    border-top: solid px2rem(40) $midnight-blue;
-    @media (min-width: $lg) {
-      border-top-width: px2rem(68);
+    border-top: solid _functions.px2rem(40) _variables.$midnight-blue;
+    @media (min-width: _variables.$lg) {
+      border-top-width: _functions.px2rem(68);
     }
   }
 
@@ -119,11 +124,11 @@ $header-bgcolor: mix(black, $charcoal);
     }
   }
 
-  @media (min-width: $sm) {
+  @media (min-width: _variables.$sm) {
     &__menu {
-      font-size: px2rem(16);
+      font-size: _functions.px2rem(16);
       &.menu-fixed {
-        top: px2rem(-16 * 2.5);
+        top: _functions.px2rem(-16 * 2.5);
       }
 
       a {
@@ -132,9 +137,9 @@ $header-bgcolor: mix(black, $charcoal);
     }
   }
 
-  @media (min-width: $md) {
+  @media (min-width: _variables.$md) {
     &__logo {
-      left: $container-padding-md;
+      left: container.$container-padding-md;
     }
 
     &__menu {
@@ -144,17 +149,17 @@ $header-bgcolor: mix(black, $charcoal);
     }
   }
 
-  @media (min-width: $lg) {
+  @media (min-width: _variables.$lg) {
     &__logo {
-      height: px2rem(80);
-      width: px2rem(80);
+      height: _functions.px2rem(80);
+      width: _functions.px2rem(80);
       // background-color: $midnight-blue;
-      border: solid px2rem(1) $white;
+      border: solid _functions.px2rem(1) _variables.$white;
       border-radius: 50%;
-      top: px2rem(-20);
+      top: _functions.px2rem(-20);
 
       img {
-        width: px2rem(60);
+        width: _functions.px2rem(60);
       }
     }
   }
@@ -164,7 +169,7 @@ $header-bgcolor: mix(black, $charcoal);
     left: 0;
     width: 100%;
     justify-content: center;
-    background-color: rgba(mix(black, $midnight-blue), 0.85);
+    background-color: rgba(color.mix(black, _variables.$midnight-blue), 0.85);
     z-index: 10;
     transition: transform .4s ease;
     &.in {

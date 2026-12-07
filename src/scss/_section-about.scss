@@ -1,21 +1,26 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+@use "container";
+@use "section-demo";
+
 .section-about {
-  background-color: $white;
+  background-color: _variables.$white;
 
   .section-sub-heading {
-    font-size: px2rem(14);
+    font-size: _functions.px2rem(14);
     text-transform: uppercase;
     line-height: normal;
   }
 
-  @media (min-width: $lg) {
+  @media (min-width: _variables.$lg) {
     .container > *:not(.about-summaries) {
-      margin-left: $demo-board-width + 1.5rem - $container-padding-lg + 0.5rem;
+      margin-left: section-demo.$demo-board-width + 1.5rem - container.$container-padding-lg + 0.5rem;
     }
   }
 
-  @media (min-width: $max-container-width-em + px2em(20)) {
+  @media (min-width: container.$max-container-width-em + _functions.px2em(20)) {
     .container > *:not(.about-summaries) {
-      margin-left: $demo-board-width + 1.5rem - $container-padding-lg;
+      margin-left: section-demo.$demo-board-width + 1.5rem - container.$container-padding-lg;
     }
   }
 }
@@ -25,9 +30,9 @@
 
   > div {
     margin: 0 auto 1.5rem;
-    max-width: px2rem(512);
+    max-width: _functions.px2rem(512);
   }
-  @media (min-width: px2em(624)) {
+  @media (min-width: _functions.px2em(624)) {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -35,7 +40,7 @@
 
     > div {
       flex: 1 0 33.33333%;
-      min-width: px2rem(320);
+      min-width: _functions.px2rem(320);
       max-width: 50%;
       padding: 0 1rem;
       display: flex;
@@ -48,8 +53,8 @@
 }
 
 .about-summary {
-  background-color: rgba($brown, 0.1);
-  border-radius: px2rem(6);
+  background-color: rgba(_variables.$brown, 0.1);
+  border-radius: _functions.px2rem(6);
   font-size: 0.9rem;
 
   h3 {
@@ -63,7 +68,7 @@
 }
 
 .raw-sample-demo-player-container {
-  background-color: $demo-board-background;
+  background-color: section-demo.$demo-board-background;
   padding: 0.5rem 0.5rem 0.25rem 0.5rem;
   border-bottom-left-radius: 0.3rem;
   border-bottom-right-radius: 0.3rem;

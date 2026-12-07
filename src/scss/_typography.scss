@@ -1,3 +1,8 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+@use "sass:math";
+
+
 // @font-face {
 //   font-family: 'norwester';
 //   src:
@@ -26,35 +31,35 @@ html {
   line-height: 1.5;
   scroll-behavior: smooth;
 
-  @media screen and (min-width: px2em(1120)) {
+  @media screen and (min-width: _functions.px2em(1120)) {
     font-size: 125%; //20px
   }
 }
 body {
-  color: $base-font-color;
-  background-color: $base-background;
-  font-family: $base-font-family;
+  color: _variables.$base-font-color;
+  background-color: _variables.$base-background;
+  font-family: _variables.$base-font-family;
   font-size: 1rem;
   line-height: 1.5;
   margin: 0;
 }
 h1,.h1,h2,.h2,h3,.h3,h4,.h4,h5,.h5,h6,.h6 {
-  color: $heading-font-color;
+  color: _variables.$heading-font-color;
   font-weight: 400;
-  font-family: $heading-font-family;
+  font-family: _variables.$heading-font-family;
 }
 
 h1, .h1 {
   font-size: 3.375rem;
   line-height: 4rem;
-  margin-top: px2rem(51);
-  margin-bottom: px2rem(19);
+  margin-top: _functions.px2rem(51);
+  margin-bottom: _functions.px2rem(19);
 }
 h2, .h2 {
   font-size: 2.25rem;
   line-height: 3rem;
-  margin-top: px2rem(39);
-  margin-bottom: px2rem(21);
+  margin-top: _functions.px2rem(39);
+  margin-bottom: _functions.px2rem(21);
 }
 h3, .h3 {
   font-size: 1.5rem;
@@ -71,7 +76,7 @@ h4, .h4 {
   margin-bottom: 0rem;
 }
 h5, .h5 {
-  font-size: (1rem / 1.5);
+  font-size: math.div(1rem, 1.5);
   font-weight: 700;
   line-height: 1.5em;
   margin-top: 1.5em;

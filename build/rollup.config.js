@@ -1,10 +1,10 @@
 const path    = require('path')
-const babel   = require('rollup-plugin-babel')
-const json   = require('rollup-plugin-json')
+// const babel   = require('rollup-plugin-babel')
+const json   = require('@rollup/plugin-json')
 const plugins = [
-  babel({
-    exclude: 'node_modules/**'
-  }),
+  // babel({
+  //   exclude: 'node_modules/**'
+  // }),
   json({
     namedExports: false 
   })

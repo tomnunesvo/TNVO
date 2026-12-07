@@ -1,3 +1,7 @@
+@use "sass:color";
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+
 $demo-action-button-width: 2rem;
 $demo-action-button-height: 2.5rem;
 $demo-player-prefix: 'demo-player';
@@ -18,10 +22,10 @@ $demo-player-prefix: 'demo-player';
   &__heading {
     margin: 0;
     padding: 0 0 0 ($demo-action-button-width - .25rem);
-    font-size: px2rem(20);
+    font-size: _functions.px2rem(20);
     letter-spacing: 0.06em;
     transform: none;
-    color: mix(white, $gold, 20%); 
+    color: color.mix(white, _variables.$gold, 20%); 
 
   }
 
@@ -29,7 +33,7 @@ $demo-player-prefix: 'demo-player';
     position: relative;
   }
 
-  $demo-progress-bar-height: px2rem(6);
+  $demo-progress-bar-height: _functions.px2rem(6);
 
   &__progress {
     position: relative;
@@ -37,9 +41,9 @@ $demo-player-prefix: 'demo-player';
     margin-left: ($demo-action-button-width - .25rem);
     margin-top: $demo-progress-bar-height;
     margin-bottom: $demo-progress-bar-height * 2;
-    margin-right: $demo-action-button-width + px2rem(10);
+    margin-right: $demo-action-button-width + _functions.px2rem(10);
     background-color: #eee;
-    border-radius: px2rem(3);
+    border-radius: _functions.px2rem(3);
     overflow: hidden;
   }
 
@@ -47,7 +51,7 @@ $demo-player-prefix: 'demo-player';
     display: block;
     height: 100%;
     width: 100%;
-    background-color: $slate-blue;
+    background-color: _variables.$slate-blue;
     border-radius: inherit;
     transform: translateX(-100%);
   }
@@ -73,7 +77,7 @@ $demo-player-prefix: 'demo-player';
 
   &__play-pause {
     display: block;
-    color: $white;
+    color: _variables.$white;
     font-size: 1.5rem;
     transform: translateY(-1rem);
     position: absolute;
@@ -81,7 +85,7 @@ $demo-player-prefix: 'demo-player';
     left: -.5rem;
 
     &:visited {
-      color: $charcoal;
+      color: _variables.$charcoal;
     }
 
     &:hover,
@@ -111,11 +115,11 @@ $demo-player-prefix: 'demo-player';
   &__play-pause-icon {
     display: block;
     margin: 0 auto;
-    width: px2rem(30);
-    height: px2rem(30);
+    width: _functions.px2rem(30);
+    height: _functions.px2rem(30);
     position: absolute;
-    left: ($demo-action-button-width - px2rem(30)) / 2;
-    top: px2rem(7);
+    left: ($demo-action-button-width - _functions.px2rem(30)) * .5;
+    top: _functions.px2rem(7);
     
     svg {
       position: absolute;
@@ -124,19 +128,19 @@ $demo-player-prefix: 'demo-player';
     }
     
     .play-icon {
-      color: $charcoal;
-      width: px2rem(12);
-      height: px2rem(18);
-      margin-top: px2rem(-9);
-      margin-left: px2rem(-5); 
+      color: _variables.$charcoal;
+      width: _functions.px2rem(12);
+      height: _functions.px2rem(18);
+      margin-top: _functions.px2rem(-9);
+      margin-left: _functions.px2rem(-5); 
     }
     
     .pause-icon {
-      color: $charcoal;
-      width: px2rem(10);
-      height: px2rem(16);
-      margin-top: px2rem(-8);
-      margin-left: px2rem(-5); 
+      color: _variables.$charcoal;
+      width: _functions.px2rem(10);
+      height: _functions.px2rem(16);
+      margin-top: _functions.px2rem(-8);
+      margin-left: _functions.px2rem(-5); 
     }
 
     .circle-icon,
@@ -148,7 +152,7 @@ $demo-player-prefix: 'demo-player';
     }
 
     .loading-icon {
-      color: $slate-blue;
+      color: _variables.$slate-blue;
       animation: spin 1s linear infinite;
     }
   }
@@ -156,19 +160,19 @@ $demo-player-prefix: 'demo-player';
 
   &__download {
     position: absolute;
-    font-size: px2rem(24);
-    height: $demo-action-button-height + px2rem(6);
-    padding-bottom: px2rem(6);
+    font-size: _functions.px2rem(24);
+    height: $demo-action-button-height + _functions.px2rem(6);
+    padding-bottom: _functions.px2rem(6);
     top: 0;
     right: 0;
     transform: translateY(-$demo-action-button-height);
 
     svg {
       position: absolute;
-      height: px2rem(30);
-      width: px2rem(30);
-      top: px2rem(15);
-      left: ($demo-action-button-width - px2rem(30)) / 2;
+      height: _functions.px2rem(30);
+      width: _functions.px2rem(30);
+      top: _functions.px2rem(15);
+      left: ($demo-action-button-width - _functions.px2rem(30)) * .5;
     }
 
 
@@ -177,30 +181,30 @@ $demo-player-prefix: 'demo-player';
       position: absolute;
       left: 0;
       right: 0;
-      height: px2rem(6);
+      height: _functions.px2rem(6);
       bottom: 0;
-      border-radius: px2rem(3);
-      background-color: $slate-blue;
+      border-radius: _functions.px2rem(3);
+      background-color: _variables.$slate-blue;
     }
   }
 
   &__download-track {
     svg {
-      height: px2rem(20);
-      width: px2rem(20);
+      height: _functions.px2rem(20);
+      width: _functions.px2rem(20);
     }
   }
 
   &__download,
   &__download-track {
-    border-radius: px2rem(3);
-    color: $slate-blue;
+    border-radius: _functions.px2rem(3);
+    color: _variables.$slate-blue;
     display: flex;
     align-items: center;
     justify-content: center;
 
     &:visited {
-      color: $slate-blue;
+      color: _variables.$slate-blue;
     }
 
     &:hover,
@@ -249,7 +253,7 @@ $demo-player-prefix: 'demo-player';
     background-color: transparent;
     text-align: left;
     color: inherit;
-    font-size: px2rem(15);
+    font-size: _functions.px2rem(15);
     font-weight: 300;
     letter-spacing: 0.04em;
     line-height: $demo-action-button-height;
@@ -329,7 +333,7 @@ $demo-player-prefix: 'demo-player';
     position: absolute;
     top: -$demo-progress-bar-height;
     left: ($demo-action-button-width - .25rem);
-    right: $demo-action-button-width + px2rem(10);
+    right: $demo-action-button-width + _functions.px2rem(10);
     height: $demo-progress-bar-height * 4;
     display: flex;
 
@@ -348,26 +352,26 @@ $demo-player-prefix: 'demo-player';
       &::before {
         content: '';
         position: absolute;
-        width: $demo-progress-bar-height - px2rem(2);
-        height: $demo-progress-bar-height - px2rem(2);
+        width: $demo-progress-bar-height - _functions.px2rem(2);
+        height: $demo-progress-bar-height - _functions.px2rem(2);
         border-radius: 50%;
-        top: $demo-progress-bar-height + px2rem(1);
-        left: -$demo-progress-bar-height  / 2;
-        background-color: rgba($charcoal, .5);
+        top: $demo-progress-bar-height + _functions.px2rem(1);
+        left: -$demo-progress-bar-height  * .5;
+        background-color: rgba(_variables.$charcoal, .5);
       }
     }
   }
 }
 
 .raw-studio-invite {
-  border-top: dashed px2rem(1) rgba($white, .5);
+  border-top: dashed _functions.px2rem(1) rgba(_variables.$white, .5);
   font-size: .8rem;
   line-height: 3rem;
   margin: 0 1rem;
   text-align: center;
 
   a {
-    color: rgba($white, .8);
+    color: rgba(_variables.$white, .8);
     font-weight: 300; 
     text-decoration: none;
     &:focus,
@@ -376,7 +380,7 @@ $demo-player-prefix: 'demo-player';
     }
 
     strong {
-      color: mix(white, $gold, 20%); 
+      color: color.mix(white, _variables.$gold, 20%); 
       font-weight: 400;
     }
   }

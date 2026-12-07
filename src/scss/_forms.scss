@@ -1,10 +1,13 @@
+@use "_functions" as _functions;
+@use "_variables" as _variables;
+
 .form-field {
   margin: 0 0 1rem;
 }
 .form-field__label {
   display: block;
-  font-family: $heading-font-family;
-  font-size: px2rem(20);
+  font-family: _variables.$heading-font-family;
+  font-size: _functions.px2rem(20);
   font-weight: normal;
   margin: 0;
 }
@@ -16,7 +19,7 @@
   font-family: inherit;
   padding: .5em;
   border: 0;
-  border-radius: px2rem(2);
-  background-color: $white;
+  border-radius: _functions.px2rem(2);
+  background-color: _variables.$white;
   width: 100%;
 }

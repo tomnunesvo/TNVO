@@ -1,4 +1,4 @@
-const cpy = require('cpy')
+const cpy = require('cpy').default
 const { demos } = require('./demos')
 const files = []
 const renameMap = {}
@@ -15,5 +15,7 @@ demos.forEach(demo => {
     }
   })
 })
-
-cpy([`${src}*.mp3`, `${src}*.ogg`, `${src}*.wav`], dest, {rename: basename => renameMap[basename] || basename})
+cpy([`${src}*.mp3`, `${src}*.ogg`, `${src}*.wav`], dest, {rename: (source, destination) => {
+  const basename = source.nameWithoutExtension
+  destination.nameWithoutExtension = renameMap[basename] || basename
+}})
